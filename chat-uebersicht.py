@@ -75,13 +75,16 @@ def lade():
             alt = json.load(c)
     except (OSError, ValueError):
         alt = {}
+    if not isinstance(alt, dict):
+        alt = {}
     sitzungen, neu = {}, {}
     for f in glob.glob(os.path.join(scope, "local_*.json")):
         try:
             st = os.stat(f)
             mt = [st.st_mtime_ns, st.st_size]  # Zeit und Größe, falls die App binnen derselben Zeit neu schreibt
-            if f in alt and alt[f][0] == mt:
-                m = alt[f][1]
+            e = alt.get(f)
+            if isinstance(e, list) and len(e) == 2 and e[0] == mt and isinstance(e[1], dict):
+                m = e[1]
             else:
                 with open(f) as d:
                     voll = json.load(d)
@@ -89,7 +92,7 @@ def lade():
         except (OSError, ValueError):
             continue
         neu[f] = [mt, m]
-        if m.get("isArchived"):
+        if m.get("isArchived") or not m.get("sessionId"):
             continue
         sitzungen[m["sessionId"]] = m
     try:  # atomar ersetzen, weil mehrere Chats gleichzeitig lesen
