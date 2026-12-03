@@ -1,0 +1,1 @@
+{"name": "kunden-chats", "version": "0.2.0", "description": "Leiste: alle Chats je Kunde mit Farbe, Wochentag und Status offen oder erledigt", "types": "./types/index.d.ts"}

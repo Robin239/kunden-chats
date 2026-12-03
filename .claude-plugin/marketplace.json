@@ -1,0 +1,11 @@
+{
+  "name": "kunden-chats",
+  "owner": { "name": "Robin239" },
+  "plugins": [
+    {
+      "name": "kunden-chats",
+      "source": "./",
+      "description": "Leiste in der Claude-Desktop-App: alle Chats je Kunde mit Farbe, Wochentag und Status offen oder erledigt"
+    }
+  ]
+}
